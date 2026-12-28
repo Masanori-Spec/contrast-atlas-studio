@@ -1,12 +1,12 @@
-# ContrastAtlas Studio — v0.1.0 development preview
+# ContrastAtlas Studio — v1.0.0 formal distribution
 
-[Download the development ZIP](ContrastAtlasStudio-v0.1.0-dev.zip) · [SHA-256 sidecar](ContrastAtlasStudio-v0.1.0-dev.zip.sha256)
+[Download formal ZIP](ContrastAtlasStudio-v1.0.0.zip) · [SHA-256 sidecar](ContrastAtlasStudio-v1.0.0.zip.sha256)
 
 [日本語](README.md) · [MIT](LICENSE)
 
 **Explain the downstream impact of a color edit across modes, declared usages and protected roles.** A local design-system workbench for independent UI creators maintaining a small named color system. Primitive edits propagate through semantic aliases into multiple foreground/background usages. The product connects mode assignments, declared thresholds, protected colors, finite candidate repair, checkpoint impact, review and verifiable CSS/JSON handoff.
 
-**Development preview; actual browser acceptance gate OPEN.** Node core/virtual DOM, independent Python exact arithmetic, local HTTP and 4096-candidate finite search passed. Dot cloud has no executable Chromium; actual script exited 77. Official free standard GitHub Actions workflow includes real-browser and independent CSS consumption tests. Actual browser rendering/computed CSS/IndexedDB, manual screenshots, physical phones, other browsers and manual screen readers unverified. Not a formal release.
+**Formal v1.0.0 distribution; actual Chromium acceptance passed for byte-identical runtime and tests in the development archive.** [Official standard GitHub Actions run](https://github.com/Masanori-Spec/contrast-atlas-studio/actions/runs/52296068345) (commit 052cf79eed654ab7a593bacb6d5b8c6ad7a3a99f, job 161731074455). This formal archive changes release metadata, docs, evidence and archive-selection workflow only. Formal-name CI must be rerun after publication and is not claimed passed yet. Screenshots were not manually inspected; physical phones, other browsers and manual screen readers are untested.
 
 ## Run
 
@@ -38,12 +38,12 @@ Entirely original abstract UI colors: two modes, twelve tokens, 24 explicit assi
 - Complete packet contains world, checkpoint, roles, usages, locks, reviews, audit, current and historical plan and manifest. Reviewed CSS only after all current gates; resolved --ca-<token> variables under explicit data-contrast-mode selector. No arbitrary CSS or full screen conformance.
 - Atomic IndexedDB current/previous snapshots with optimistic prior hash. No silent overwrite if another tab saved; unsaved backup and reload. Explicit recovery clears reviews where applicable; audit and applied-plan history remain. Seven bilingual responsive views, labelled controls and keyboard table scroll, strict CSP, native SVG color attributes and safe text DOM.
 
-## Verified development evidence
+## Verified evidence (byte-identical runtime and tests)
 
 - Node 22 tests pass: all 256 channel certificates, exact black/white/borderline cases, alias cycles/missing paths, finite optimum/locks/budget, stale, historical proof tamper, export gate, seven routes × two languages × three virtual-DOM states including labels and SVG, backup integrity.
 - Independent Python: 26 synthetic packets / 260 usage records (19 diagnostic, 7 reviewed), 256 channel intervals, 1000 pair certificates plus high-precision Decimal sanity, complete independent graph re-resolution of 4096 candidate benchmark. Coherent rewritten CSS and manifest digest refused.
 - Synthetic 4096-candidate Node experiment (not browser): six slots × four choices, 64 feasible, six edits, RGB code distance 1044, six reviewed. Observed search47ms, revalidate/apply/review59ms, packet46ms, 21,536B. Device/graph dependent.
-- HTTP15 exact files, CSP/referrer/DNS/content-type pass. Actual local Chromium absent, exit77. Ten-check browser gate prepared: explicit color editing, actual SVG computed fill, protected HOLD, 72-candidate plan/apply/review, actual downloaded CSS independently consumed by local HTML (6 elements/10 computed CSS properties), Python complete recompile, real isolated-context restore/checkpoint/previous/two-tab conflict, 56 responsive (4 widths ×2 languages ×7 routes), 14 accessible-name views and local table keyboard scroll, 4096 browser oracle, no outside requests/page errors. Actual results pending. Gate details (ZIP: ContrastAtlasStudio/docs/CI-BROWSER-GATE.md).
+- HTTP15 exact files, CSP/referrer/DNS/content-type pass. Actual Chromium 151.0.7922.34 on the verified development ZIP: ten checkpoints passed, including structured color edits, actual SVG computed fill, protected HOLD, 72 candidates/8 feasible/3 edits/distance406, actual downloaded CSS independently consumed by local HTML (6 elements/10 computed properties, 670B), historical receipts and independent Python recompile, actual isolated-context/checkpoint/previous/two-tab conflict, 56 responsive checks (4 widths ×2 languages ×7 routes), 14 accessible-name views and local table keyboard scrolling, 4096 actual-browser oracle (64 feasible/6 edits/distance1044/6 reviewed, 89/85/99ms, 21,536B), zero external attempts/requests and page errors. Timings depend on device/input. Observed evidence (ZIP: ContrastAtlasStudio/docs/evidence/browser-e2e-verified.json) · Gate details (ZIP: ContrastAtlasStudio/docs/CI-BROWSER-GATE.md).
 
 Reproduce:
 
@@ -58,7 +58,7 @@ With already installed official Chromium:
 
     CONTRASTATLAS_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/contrastatlas-browser
 
-[Prepared CI workflow](.github/workflows/browser-ci.yml): public repository only, standard Ubuntu 24.04 hosted runner, contents:read, 20-minute timeout, no paid/cache/artifact upload, official pinned Playwright 1.62.0 Chromium. Exact named ZIP sidecar, source manifest, root/embedded workflow and package version verified before tests.
+[Repeatable CI workflow](.github/workflows/browser-ci.yml): public repository only, standard Ubuntu 24.04 hosted runner, contents:read, 20-minute timeout, no paid/cache/artifact upload, official pinned Playwright 1.62.0 Chromium. Exact named formal ZIP sidecar, source manifest, root/embedded workflow and package version verified before tests.
 
 ## Scope and limits
 

@@ -1,12 +1,12 @@
-# ContrastAtlas Studio — v0.1.0 開発版
+# ContrastAtlas Studio — v1.0.0 正式配布版
 
-[開発版ZIPをダウンロード](ContrastAtlasStudio-v0.1.0-dev.zip) · [SHA-256照合](ContrastAtlasStudio-v0.1.0-dev.zip.sha256)
+[正式ZIPを入手](ContrastAtlasStudio-v1.0.0.zip) · [SHA-256](ContrastAtlasStudio-v1.0.0.zip.sha256)
 
 [English](README.en.md) · [MIT](LICENSE)
 
 **配色を一つ変えたとき、どのモード・用途・保護役割に影響するかを説明できるデザイン作業台。** UI制作者が明色・暗色などを管理すると、primitiveがaliasを介して複数の用途に波及します。色対単体の確認では依存先に低い比や保護色の変化が残る場合があります。ContrastAtlasはモード別色トークン、宣言用途ペア、保護色、有限候補の最小変更、版差分、レビュー、検証可能なCSSとJSON引渡しを繋ぎます。
 
-**開発版・実ブラウザ受入ゲート未達。** Nodeロジック/仮想DOM、独立Pythonの厳密整数oracle、HTTP、4096組合せの有限探索を実測。dot cloudに実行可能なChromium本体がなく実ブラウザは未達（exit 77）。公式無料標準GitHub Actions用の実ブラウザ脚本・CSS独立消費テストを同梱しています。実際のブラウザ表示・Computed CSS・IndexedDB、画面目視、物理スマホ、他ブラウザ、スクリーンリーダー手動試験は未確認。正式完成版とは扱いません。
+**正式配布版 v1.0.0。実ブラウザ受入ゲート合格。** 開発ZIPの同一実装・同一試験コードで [公式無料標準GitHub Actions](https://github.com/Masanori-Spec/contrast-atlas-studio/actions/runs/52296068345)（commit 052cf79eed654ab7a593bacb6d5b8c6ad7a3a99f、job 161731074455）を実行・成功確認しました。正式版は版情報・文書・証跡・配布ZIP選択workflowのみ変更し、実装・試験・検証ツールはバイト同一。正式ZIP名での公開後CIは再実行が必要（未実行）。スクリーンショット目視、物理端末、他ブラウザ、スクリーンリーダー手動検証は未実施です。
 
 ## 起動
 
@@ -38,12 +38,12 @@ http://127.0.0.1:8767/ を開きます。file://直開きは対象外。日本�
 - 完全JSON：世界、基準版、全役割/用途、保護、レビュー、監査、候補/適用済計画、SHA manifestを含む。レビュー済み時のみ theme.css に明示 data-contrast-mode セレクタ内の --ca-<token> 変数を出力。任意のCSS/実UIを生成・判定しない。
 - 一つのIndexedDB readwriteでcurrent/previous snapshot。別タブが先に保存したら自動上書きせず未保存バックアップと再読込。版復元は現レビュー解除、監査/適用履歴保持。日英7画面、局所表スクロール、キーボード/ラベル、厳格CSP、SVG属性で色見本。入力をHTMLとして解釈しない。
 
-## 実証（開発ZIP）
+## 合格済み検証実績（開発ZIPと同一の実装・試験）
 
 - Node 22 tests PASS：256channel証明、白黒/同一/境界色、alias cycle/missing、有限候補と保護、予算拒否、stale/歴史証跡改変、配布gate、全7画面×2言語×3状態の仮想DOMラベル/SVG、バックアップ。
 - 独立Python：26合成packet・260用途記録（診断19、レビュー済7）、256channel上下界、1000色対区間、高精度Decimalによる実比区間内確認。4096組合せも各候補全aliasを再解決し独立一致。変更CSSのSHA/manifestを同時に書き換えても拒否。
 - 合成4096候補（Node、実ブラウザではない）：6独立slot×4選択肢、64 feasible、変更6、RGBコード差1044、6レビュー済。1回の実測探索47ms、再検証適用+レビュー59ms、packet46ms、21,536B。端末/グラフにより変動。
-- HTTP15 exact bytes/CSP/Referrer/DNS/Content-Type PASS。実ブラウザexit77。10項目の受入脚本：世界色編集、SVG computed fill、保護HOLD、72組探索/適用/レビュー、配布CSSダウンロードを独立ローカルHTMLで実変数消費（6要素10computed属性）、Python全再構築、基準/previous/独立context、2タブ競合、56 responsive (4幅×2言語×7画面)、14 accessible-label views、局所スクロール、4096 browser oracle、外部送信/ページエラー0の要求。実結果はまだなし。実ブラウザgate (ZIP: ContrastAtlasStudio/docs/CI-BROWSER-GATE.md)。
+- HTTP15 exact bytes/CSP/Referrer/DNS/Content-Type PASS。実Chromium 151.0.7922.34（検証済開発ZIP）で10チェック合格。構造化色編集、実SVG computed fill、保護HOLD、72候補/8実現可能/3変更/distance406、実CSSダウンロードを独立ローカルHTMLで消費（6要素10 computed属性・670B）、歴史receiptとPython独立再構築、基準/previous/独立context、実2タブ競合、56 responsive（4幅×2言語×7画面）、14 accessible-name views、表スクロールキーボード操作、4096実browser oracle（64 feasible/6変更/distance1044/6レビュー、89/85/99ms、21,536B）、外部試行/送信・ページエラー0。時間は機器・入力に依存。実測証跡 (ZIP: ContrastAtlasStudio/docs/evidence/browser-e2e-verified.json)・受入ゲート (ZIP: ContrastAtlasStudio/docs/CI-BROWSER-GATE.md)。
 
 再現：
 
@@ -58,7 +58,7 @@ http://127.0.0.1:8767/ を開きます。file://直開きは対象外。日本�
 
     CONTRASTATLAS_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/contrastatlas-browser
 
-[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみ、ubuntu-24.04、contents:read、20分timeout、cache/成果物アップロード/有料runnerなし。公式Playwright1.62.0とChromium、exact ZIP sidecar SHA・全manifest・root/同梱workflow一致で選択試験。
+[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみ、ubuntu-24.04、contents:read、20分timeout、cache/成果物アップロード/有料runnerなし。公式Playwright1.62.0とChromium、exact formal ZIP sidecar SHA・全manifest・root/同梱workflow一致で選択試験。
 
 ## 対応外・制限
 
